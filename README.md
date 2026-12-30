@@ -57,4 +57,4 @@ Note: the `answer` field of A5 is mapped back to the original option order, whil
 
 ## Citation
 
-    MAICA: Multi-Arm Interventional Consistency Abstention for Low-Resource Multiple-Choice Abstention. (TBD)
+    MAICA: Multi-Arm Interventional Consistency for Abstention in Low-Resource Languages.

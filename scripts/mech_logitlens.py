@@ -34,11 +34,12 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--limit", type=int, default=100)
     ap.add_argument("--out", default="mech_logitlens.json")
+    ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(a.model)
     model = AutoModelForCausalLM.from_pretrained(
-        a.model, dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True).eval()
+        a.model, dtype=torch.bfloat16, device_map=a.device, trust_remote_code=True).eval()
     LID = [tok.encode(c, add_special_tokens=False)[0] for c in LET]
     W = model.get_output_embeddings().weight.detach().float()[LID]  # [4, d]
     norm = model.model.norm if hasattr(model.model, "norm") else None
